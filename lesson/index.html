@@ -1348,23 +1348,6 @@ function relInit(){
     G.to(p, {strokeDashoffset:0, ease:'none', scrollTrigger:{trigger:'.thanks', start:'top 80%', end:'bottom 70%', scrub:.8}});
   })();
 
-  /* ---------- store + cart (ad) ---------- */
-  (function(){
-    var fA = $('#fA'), fB = $('#fB'); if(!fA) return;
-    function upd(){
-      var a = fA.checked, b = fB.checked, items = '', sum = 0, old = '';
-      if(!a && !b){ a = fA.checked = true; }
-      $('#pA').classList.toggle('off', !a); $('#pB').classList.toggle('off', !b);
-      if(a) items += '<div class="ci"><img src="../media/p1-home.webp" alt=""><div><b>Stellas A0–A2</b><small>С нуля до A2 · навсегда</small></div></div>';
-      if(b) items += '<div class="ci"><img src="../media/gemini-vocab.jpg" alt=""><div><b>Stellas B1–C1</b><small>B1, B2, C1 · экзамены · навсегда</small></div></div>';
-      if(a && b){ items += '<div class="ci"><img src="../media/p6-tracker.webp" alt=""><div><b>Бонус: A0–A2 українською</b><small>В подарок к A0–C1 · <s>20 €</s> 0 €</small></div></div>'; sum = 30; old = '40 €'; }
-      else sum = 20;
-      $('#cartItems').innerHTML = items; $('#cSum').textContent = sum + ' €'; $('#cOld').textContent = old;
-      if(anim) G.fromTo('#cSum', {yPercent:50}, {yPercent:0, duration:.5, ease:'back.out(3)'});
-    }
-    fA.addEventListener('change', upd); fB.addEventListener('change', upd); upd();
-  })();
-
   /* ---------- shared FLIP: re-render tokens, fly the ones that moved ---------- */
   function flipTo(box, html){
     var prev = {};
@@ -1512,15 +1495,6 @@ function relInit(){
   $$('video.vid').forEach(function(v){
     whenVisible(v, function(){ try{ v.preload='auto'; var p = v.play(); p && p.catch(function(){}); }catch(e){} }, function(){ try{ v.pause(); }catch(e){} });
   });
-
-  /* ---------- dock (ad) ---------- */
-  var dock = $('#dock'), store = $('#store');
-  if(dock && store && 'IntersectionObserver' in window){
-    var pastHero = false, atStore = false;
-    function upd(){ var s = pastHero && !atStore; dock.classList.toggle('show', s); dock.setAttribute('aria-hidden', !s); $('a', dock).tabIndex = s ? 0 : -1; }
-    new IntersectionObserver(function(es){ es.forEach(function(en){ pastHero = !en.isIntersecting && en.boundingClientRect.top < 0; upd(); }); }).observe($('.hero'));
-    new IntersectionObserver(function(es){ es.forEach(function(en){ atStore = en.isIntersecting; upd(); }); }).observe(store);
-  }
 
   if(G){
     window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
