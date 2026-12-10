@@ -1022,7 +1022,6 @@ html.js:not(.gs) .rv:not(.in){translate:0 26px}
 function relInit(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G = window.gsap && window.ScrollTrigger ? window.gsap : null;
-  var AD = !!document.getElementById('platform');
   document.documentElement.classList.add('js');
   if(G){
     try{ G.registerPlugin(ScrollTrigger); window.SplitText && G.registerPlugin(SplitText); window.MotionPathPlugin && G.registerPlugin(MotionPathPlugin); }catch(e){ G = null; }
@@ -1332,7 +1331,7 @@ function relInit(){
   function done(){
     var s = res.filter(Boolean).length;
     var msg = s===6 ? 'Шесть из шести. Маршрут пройден без падений.' : s>=4 ? 'Хорошо. Проверь ещё раз denen, dessen и deren.' : 'Нормально для первого заезда. Вернись к конструктору и попробуй снова.';
-    var link = AD ? '<a class="btn" href="#platform">Следующий подъём ↗</a>' : '<a class="btn" href="#cheat">Шпаргалка ↗</a>';
+    var link = '<a class="btn" href="#cheat">Шпаргалка ↗</a>';
     qz.innerHTML = bar() + '<div class="qres"><div class="score">'+s+'/6</div><p class="qq" style="margin-top:6px">'+msg+'</p>' +
       '<div class="cta-row"><button type="button" class="btn bk" id="again">Ещё раз</button>' + link + '</div></div>';
     $('#again').onclick = function(){ qi = 0; res = []; drawQ(); };
